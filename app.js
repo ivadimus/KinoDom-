@@ -13,7 +13,7 @@ let S={q:'',sim:null,f:{...DEF},shown:[]};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const keep=()=>ls('kino.ui',{q:S.q,sim:S.sim,f:S.f});
 const okv=c=>/^[a-z0-9-]+$/.test(c)?c:'k-drama1';
-const cov=f=>`covers/${okv(f.cv)}.webp?v=ff574036`;
+const cov=f=>`covers/${okv(f.cv)}.webp?v=4a71737a`;
 const pic=(f,w='w500',lazy)=>{ const u=TM.url(f,w); return `<img data-p="${esc(f.i)}" data-w="${w}" src="${u||cov(f)}" ${u?'class="real"':''} alt="" draggable="false" ${lazy?'loading="lazy"':''}>`; };
 const bdg=f=>BD[f.bd]?`<span class="bdg">${BD[f.bd]}</span>`:'';
 const dur=f=>!f.m?'':f.t==='s'?`серия ${f.m} мин`:f.m<60?`${f.m} мин`:`${Math.floor(f.m/60)} ч ${f.m%60?f.m%60+' мин':''}`.trim();
@@ -316,7 +316,7 @@ function onStore(){ if(dayF&&!dayS&&!$('#day').hidden&&blockedCard(dayF.i)){ con
   if(!booted&&Store.mode!=='wait'&&!Store.stale){ booted=true; setTimeout(warm,2500); run(); if(view==='cards') drawDeck(); if(ls('kino.day')!==today()&&!location.hash.startsWith('#f-')&&!Object.values(Store.marks).some(m=>m.t&&new Date(m.t).toLocaleDateString('sv')===today())&&(!APP||TM.on||ls('kino.seenset'))) openDay(); }
   else if(view==='cards'&&!anim&&$$('.sc').some(x=>blockedCard(x.dataset.id))) drawDeck(); else if(view==='home'&&five.some(x=>blocked(x.f.i,last.flt.duo))&&!$('.bye')){ five=five.map((x,i)=>blocked(x.f.i,last.flt.duo)?refill(i):x).filter(Boolean); drawFive(); } if(view==='lists') drawLists(); }
 async function boot(st){ const u=(st&&st.f?st:ls('kino.ui'))||{}; S.q=typeof u.q==='string'?u.q:''; S.sim=u.sim||null; S.f={...DEF,...(u.f||{})}; if(!Array.isArray(S.f.g)) S.f.g=[]; $('#q').value=S.q; $('#clear').hidden=!S.q; drawFilters(); route();
-  const get=u=>fetch(u+'?v=ff574036').then(r=>{if(!r.ok)throw 0;return r.json()}); try{ [LIB,KNOWN,THEMES]=await Promise.all([get('films.json'),get('known.json'),get('themes.json')]); }catch{ $('#five').innerHTML='<p class="none">Подборка не загрузилась. Обнови страницу.</p>'; return; }
+  const get=u=>fetch(u+'?v=4a71737a').then(r=>{if(!r.ok)throw 0;return r.json()}); try{ [LIB,KNOWN,THEMES]=await Promise.all([get('films.json'),get('known.json'),get('themes.json')]); }catch{ $('#five').innerHTML='<p class="none">Подборка не загрузилась. Обнови страницу.</p>'; return; }
   reindex(); merge(); if(S.sim&&!byId.get(S.sim)) S.sim=null; run(); route(); Store.on(onStore); Store.start(); setTimeout(()=>{ if(!booted){ Store.stale=false; onStore(); booted=true; } },5000); voice(); if(APP) ls('kino.seenset',1);
   try{ sample=await(window.claude&&claude.use?claude.use('sample'):null); if(sample){ const l=await sample.limits(); web=!!(l&&l.webSearch); drawMore(); } }catch{} }
 const hot=window.claude&&window.claude.hot; if(hot&&hot.snapshot) hot.snapshot(()=>({q:$('#q').value,sim:S.sim,f:S.f})); if(hot&&hot.ready) hot.ready(boot); else boot(hot&&hot.data);

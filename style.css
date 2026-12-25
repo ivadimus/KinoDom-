@@ -188,3 +188,6 @@ article.sc,.card{--mut:#d2ccc6}.sheet{--mut:#c6bfb8}.tl em{color:#1d0c00}.sl i u
 
 /* углы спокойнее */
 .fr{border-radius:9px}.round{border-radius:12px}.acts i,.bar .acts i{border-radius:14px}.cast i{border-radius:11px}
+/* поле ключа: уже, ниже, без серой подложки автозаполнения */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 99999s 99999s;-webkit-background-clip:text;background-clip:text}
+#keyf,#kpf{width:min(100%,290px);padding:3px;border-radius:10px}#keyf input,#kpf input{height:38px;min-width:0;padding:0 8px 0 13px;font-size:16px;border-radius:8px;appearance:none}#keyf button,#kpf button{height:38px;padding:0 15px;font-size:14.500px;border-radius:8px}
