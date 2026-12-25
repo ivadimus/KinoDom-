@@ -79,8 +79,9 @@ function parse(q,all){
   return r;
 }
 const isAvg=f=>f.a!=null;
+const lampOf=f=>typeof RX!=='undefined'?RX.lamp(f):null;
 function passes(f,flt){
-  if(flt.r&&!(f.a>=flt.r)) return false;
+  if(flt.r){ const l=lampOf(f); if(!((l!=null?l*2:f.a)>=flt.r)) return false; }
   if(flt.y&&f.y<flt.y&&!(f.t==='s'&&f.ey===null&&false)) return false; if(flt.y2&&f.y>flt.y2) return false;
   if(flt.len&&!(f.m&&f.m<=flt.len)) return false; if(flt.type&&f.t!==flt.type) return false;
   if(flt.g.length&&!flt.g.some(g=>f.g.includes(g))) return false; return true;
@@ -91,7 +92,7 @@ function learned(marks,byId){ // понравилось, сохранил, не 
   for(const k in L) L[k]=Math.max(-2.5,Math.min(2.5,L[k]/Math.sqrt(1+n/12))); return L;
 }
 function taste(f,L){ let s=0; const ks=f.k.map(k=>(BASE[k]||0)+(L[k]||0)).sort((a,b)=>b-a); ks.forEach((v,i)=>s+=v>0?v*[1,.8,.5,.3,.2,.1,.1,.1][i]:v); let g=-9; for(const x of f.g) g=Math.max(g,(BASEG[x]||0)+(L['g:'+x]||0)); return s+(g>-9?g:0)+(f.g.includes('an')?-1:0); }
-function quality(f){ return ((f.a??6.8)-7)*1.5+Math.max(-1,Math.min(1.2,(f.y-2018)*.15))-(f.iv>900000?1.2:f.iv>400000?.6:0)+(f.iv&&f.iv<60000?.5:0); }
+function quality(f){ const l=lampOf(f); return (l!=null?Math.max(-4,Math.min(3.5,(l-4.1)*4.5)):((f.a??6.8)-7)*1.5)+Math.max(-1,Math.min(1.2,(f.y-2018)*.15))-(f.iv>900000?1.2:f.iv>400000?.6:0)+(f.iv&&f.iv<60000?.5:0); }
 function match(f,p){ // насколько подходит к словам; 0 — мимо
   if(!p) return {s:1,why:[]}; const why=[]; let s=0,need=0,got=0;
   if(p.ng.some(g=>f.g.includes(g))||p.nk.some(k=>f.k.includes(k))) return {s:0,why};
