@@ -1,0 +1,15 @@
+// Рейтинги «Лампы» и «Кинопоиска» для отдельного приложения. Нужен номер фильма в TMDB, поэтому без ключа TMDB молчит.
+// «Лампа» не ставит оценок, там зрители жмут реакции: Супер, Неплохо, Смотрибельно, Скука, Плохо. Считаю их как 5, 4, 3, 2, 1.
+const RX=(()=>{ const K='kino.rates',KP='kino.kp',HOSTS=['cub.best','cub.black','cubnotrip.top'],ORD5=['fire','nice','think','bore','shit'],DAY=864e5;
+  const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+  let map=APP&&load(K)||{},kp=APP&&load(KP)||'',host=0,lampaOff=0,kpBad=false; const run=new Map();
+  async function js(u,o){ const c=new AbortController(),t=setTimeout(()=>c.abort(),6000); try{ const r=await fetch(u,{...o,signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}); if(!r.ok) throw {code:r.status}; return await r.json(); } finally{ clearTimeout(t); } }
+  async function lampa(tv,id){ if(Date.now()<lampaOff) throw 0; for(let n=0;n<HOSTS.length;n++){ try{ const j=await js(`https://${HOSTS[host]}/api/reactions/get/${tv?'tv':'movie'}_${id}`); return ORD5.map(k=>{ const x=(Array.isArray(j.result)?j.result:[]).find(r=>r&&r.type===k); return Math.max(0,Math.round(+(x&&x.counter)||0)); }); }catch{ host=(host+1)%HOSTS.length; } } lampaOff=Date.now()+6e5; throw 0; }
+  async function kino(f,imdb){ if(!kp||kpBad) throw 0; const h={headers:{'X-API-KEY':kp,'Content-Type':'application/json'}},B='https://kinopoiskapiunofficial.tech/api/v2.2/films?'; try{ const j=await js(B+(imdb?'imdbId='+imdb:new URLSearchParams({keyword:f.r,yearFrom:f.y-1,yearTo:f.y+1})),h); const x=(j.items||[])[0]; const n=v=>typeof v==='number'&&v>0&&v<=10?Math.round(v*10)/10:null; return x?{k:n(x.ratingKinopoisk),im:n(x.ratingImdb)}:{k:null,im:null}; }catch(e){ if(e&&(e.code===401||e.code===403)) kpBad=true; throw e; } }
+  const get=f=>map[f.i]||{};
+  // Одна загрузка на фильм, хранится неделю. Возвращает true, если появилось новое.
+  function need(f){ if(!TM.on) return Promise.resolve(false); if(run.has(f.i)) return run.get(f.i); const o=get(f),now=Date.now(),wl=!(o.tl>now-7*DAY),wk=kp&&!kpBad&&!(o.tk>now-7*DAY); if(!wl&&!wk) return Promise.resolve(false);
+    const p=(async()=>{ const id=await TM.id(f); if(!id) return false; const n={...o}; let ch=false; await Promise.all([wl&&lampa(f.t==='s',id).then(l=>{n.l=l;n.tl=now;ch=true}).catch(()=>{}),wk&&TM.imdb(f).catch(()=>'').then(i=>kino(f,i)).then(k=>{Object.assign(n,k);n.tk=now;ch=true}).catch(()=>{})]); if(ch){ map[f.i]=n; put(K,map); } return ch; })().catch(()=>false).finally(()=>run.delete(f.i)); run.set(f.i,p); return p; }
+  const votes=f=>(get(f).l||[]).reduce((a,b)=>a+b,0); const lamp=f=>{ const l=get(f).l,n=votes(f); return n>=10?Math.round(l.reduce((a,c,i)=>a+c*(5-i),0)/n*10)/10:null; };
+  return { need,votes,lamp,list:f=>get(f).l||null,kp:f=>get(f).k??null,im:f=>get(f).im??null,get key(){return kp},get bad(){return kpBad},setKey(v){ kp=String(v||'').trim(); kpBad=false; for(const i in map) delete map[i].tk; put(KP,kp); } };
+})();

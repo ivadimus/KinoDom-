@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>КиноДом</title>
+<meta name="claude:search" content="Приложение для телефона, которое подбирает фильм или сериал на вечер. Главный экран: карточки со свайпом, как в Tinder. Есть фильм дня, подбор по запросу и фильтрам, длинные аннотации, списки «Хочу посмотреть», «Люблю», «Видел». Чёрный фон и бирюзовые обложки. Movie picker, film finder, watchlist.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050809">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="КиноДом">
+<script>if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="cards">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-go" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6"/></symbol>
+<symbol id="s-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="s-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="s-save" viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.2l-5.500 4.300Z"/></symbol>
+<symbol id="s-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></symbol>
+<symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></symbol>
+<symbol id="s-gift" viewBox="0 0 24 24"><path d="M4.500 11h15v9.500h-15ZM3 7.500h18V11H3ZM12 7.500v13M12 7.500C10 7.500 7 7 7 5s3.500-2.500 5 2.500C13.500 2.500 17 3 17 5s-3 2.500-5 2.500"/></symbol>
+<symbol id="s-sim" viewBox="0 0 24 24"><rect x="3.500" y="7.500" width="11" height="13" rx="2.500"/><path d="M8.500 4.500h9a2.500 2.500 0 0 1 2.500 2.500v10"/></symbol>
+<symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5.200v13.600L19 12Z"/></symbol>
+<symbol id="s-undo" viewBox="0 0 24 24"><path d="M9 5 4.500 9.500 9 14M5 9.500h8.500a5.500 5.500 0 0 1 0 11H10"/></symbol>
+<symbol id="s-mix" viewBox="0 0 24 24"><path d="M3.500 7H7c4.500 0 5.500 10 10 10h3.500M3.500 17H7c1.700 0 2.900-1.400 3.900-3M13.200 10c1-1.700 2.100-3 3.800-3h3.500M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="s-back" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></symbol>
+<symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="s-down" viewBox="0 0 24 24"><path d="M5.500 9 12 15.500 18.500 9"/></symbol>
+<symbol id="s-up" viewBox="0 0 24 24"><path d="M7 10.500 11 3.500c1.500 0 2.300 1 2 2.500l-.8 3.500H19c1.300 0 2 1 1.700 2.200l-1.500 6.300c-.3 1.200-1 2-2.200 2H7ZM7 10.500H3.500V20H7"/></symbol>
+<symbol id="s-send" viewBox="0 0 24 24"><path d="M4 12 20.500 4 16 20.500l-4.500-6Z M11.500 14.500 20.500 4"/></symbol><symbol id="s-arr" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="s-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/></symbol>
+<symbol id="s-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8Z"/></symbol>
+<symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+<symbol id="s-list" viewBox="0 0 24 24"><path d="M9 6.500h11.500M9 12h11.500M9 17.500h11.500M4 6.500h.5M4 12h.5M4 17.500h.5"/></symbol>
+</defs></svg>
+
+<main id="cards" class="view">
+  <div id="stage"></div>
+  <div id="cact"></div>
+</main>
+
+<main id="home" class="view" hidden>
+  <section class="out" aria-live="polite">
+    <div id="ohead"></div>
+    <div id="five"></div>
+    <div id="more"></div>
+  </section>
+  <section class="ask">
+    <h1>Что посмотрим сегодня?</h1>
+    <form id="form" autocomplete="off">
+      <input id="q" type="text" enterkeyhint="search" maxlength="400" placeholder="Петли времени, странный финал" aria-label="Опиши, что хочется посмотреть">
+      <button type="button" id="clear" class="ib" aria-label="Очистить" hidden><svg><use href="#s-x"/></svg></button>
+      <button type="button" id="mic" class="ib" aria-label="Сказать голосом" hidden><svg><use href="#s-mic"/></svg></button>
+      <button id="go" aria-label="Найти"><svg><use href="#s-go"/></svg></button>
+      <div id="sugg" hidden></div>
+    </form>
+    <div class="scroll" id="ideas"></div>
+    <div id="filters"></div>
+    <div class="scroll" id="genres"></div>
+  </section>
+</main>
+
+<main id="lists" class="view" hidden>
+  <h1>Мои списки</h1>
+  <form id="addf" autocomplete="off">
+    <input id="addq" type="text" enterkeyhint="done" maxlength="120" placeholder="Вспомнил фильм? Впиши" aria-label="Добавить просмотренный фильм">
+    <button type="button" id="mic2" class="ib" aria-label="Сказать голосом" hidden><svg><use href="#s-mic"/></svg></button>
+    <button id="addb">Видел</button>
+    <div id="addsugg" hidden></div>
+  </form>
+  <button id="quick" class="pill ghost">Быстро отметить популярные</button>
+  <div class="scroll tabs" id="ltabs" role="tablist"></div>
+  <div id="llist"></div>
+  <section id="set"></section>
+</main>
+
+<div id="film" hidden></div>
+<div id="day" role="dialog" aria-label="Фильм дня" hidden></div>
+<div id="toast" role="status" hidden></div>
+<nav id="nav">
+  <a href="#cards" data-v="cards"><svg><use href="#s-sim"/></svg>Карточки</a>
+  <a href="#home" data-v="home"><svg><use href="#s-find"/></svg>Подбор</a>
+  <a href="#lists" data-v="lists"><svg><use href="#s-list"/></svg>Списки</a>
+  <button id="mix" aria-label="Перемешать карточки"><svg><use href="#s-mix"/></svg></button>
+</nav>
+<script src="i18n.js"></script>
+<script src="taste.js"></script>
+<script src="store.js"></script>
+<script src="tmdb.js"></script>
+<script src="rates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
