@@ -87,7 +87,7 @@ function passes(f,flt){
 }
 function effective(flt,p){ const e={...flt,g:[...flt.g]}; if(!p) return e; if(p.r!=null) e.r=p.r; if(p.y!=null){ e.y=p.y; e.y2=p.y2||0; } if(p.len!=null) e.len=p.len; if(p.type) e.type=p.type; if(p.duo) e.duo=true; return e; }
 function learned(marks,byId){ // понравилось, сохранил, не интересует: сдвигает вкус по темам
-  const L={}; let n=0; for(const id in marks){ const m=marks[id],f=byId.get(id); if(!f) continue; const d=m.v==='no'?-.45:m.s?(m.s-3)*.35+(m.liked===true?.2:0):m.liked===true?.5:m.liked===false?-.4:m.v==='want'?.2:0; if(!d) continue; n++; for(const k of [...f.k,...f.g.map(g=>'g:'+g)]) L[k]=(L[k]||0)+d; }
+  const L={}; let n=0; for(const id in marks){ const m=marks[id],f=byId.get(id); if(!f) continue; const d=m.v==='no'?-.45:m.s?(m.s-3)*.35+(m.liked===true?.2:0):m.liked===true?.5:m.hard===true?.3:m.liked===false?-.4:m.v==='want'?.2:0; if(!d) continue; n++; for(const k of [...f.k,...f.g.map(g=>'g:'+g)]) L[k]=(L[k]||0)+d; }
   for(const k in L) L[k]=Math.max(-2.5,Math.min(2.5,L[k]/Math.sqrt(1+n/12))); return L;
 }
 function taste(f,L){ let s=0; const ks=f.k.map(k=>(BASE[k]||0)+(L[k]||0)).sort((a,b)=>b-a); ks.forEach((v,i)=>s+=v>0?v*[1,.8,.5,.3,.2,.1,.1,.1][i]:v); let g=-9; for(const x of f.g) g=Math.max(g,(BASEG[x]||0)+(L['g:'+x]||0)); return s+(g>-9?g:0)+(f.g.includes('an')?-1:0); }

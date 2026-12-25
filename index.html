@@ -5,7 +5,7 @@
 <title>КиноДом</title>
 <meta name="claude:search" content="Приложение для телефона, которое подбирает фильм или сериал на вечер. Главный экран: карточки со свайпом, как в Tinder. Есть фильм дня, подбор по запросу и фильтрам, длинные аннотации, списки «Хочу посмотреть», «Люблю», «Видел». Чёрный фон и бирюзовые обложки. Movie picker, film finder, watchlist.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050809">
+<meta name="theme-color" content="#050609">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -24,7 +24,7 @@
 <symbol id="s-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="s-save" viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.2l-5.500 4.300Z"/></symbol>
 <symbol id="s-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/></symbol>
-<symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></symbol>
+<symbol id="s-hard" viewBox="0 0 24 24"><path d="M9.500 8.500a3 3 0 1 1 5 0M7.500 8.500h9L19 20H5Z"/></symbol><symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/></symbol>
 <symbol id="s-gift" viewBox="0 0 24 24"><path d="M4.500 11h15v9.500h-15ZM3 7.500h18V11H3ZM12 7.500v13M12 7.500C10 7.500 7 7 7 5s3.500-2.500 5 2.500C13.500 2.500 17 3 17 5s-3 2.500-5 2.500"/></symbol>
 <symbol id="s-sim" viewBox="0 0 24 24"><rect x="3.500" y="7.500" width="11" height="13" rx="2.500"/><path d="M8.500 4.500h9a2.500 2.500 0 0 1 2.500 2.500v10"/></symbol>
 <symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5.200v13.600L19 12Z"/></symbol>
@@ -70,11 +70,13 @@
 <main id="lists" class="view" hidden>
   <h1>Мои списки</h1>
   <form id="addf" autocomplete="off">
-    <input id="addq" type="text" enterkeyhint="done" maxlength="120" placeholder="Вспомнил фильм? Впиши" aria-label="Добавить просмотренный фильм">
+    <input id="addq" type="text" enterkeyhint="done" maxlength="400" placeholder="Название или о чём он" aria-label="Вспомнить фильм по названию или рассказу">
     <button type="button" id="mic2" class="ib" aria-label="Сказать голосом" hidden><svg><use href="#s-mic"/></svg></button>
-    <button id="addb">Видел</button>
+    <button id="addb">Найти</button>
     <div id="addsugg" hidden></div>
   </form>
+  <p class="fine hintg">Не помнишь название? Расскажи, что было в фильме.</p>
+  <div id="guess" hidden></div>
   <button id="quick" class="pill ghost">Быстро отметить популярные</button>
   <div class="scroll tabs" id="ltabs" role="tablist"></div>
   <div id="llist"></div>
