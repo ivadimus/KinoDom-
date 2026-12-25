@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="КиноДом">
 <script>if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=4a71737a">
+<link rel="stylesheet" href="style.css?v=16bd9ed3">
 </head>
 <body data-view="cards">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -38,6 +38,7 @@
 <symbol id="s-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6A2.500 2.500 0 0 0 3.500 6v7A2.500 2.500 0 0 0 6 15.500h2.500"/></symbol>
 <symbol id="s-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8Z"/></symbol>
 <symbol id="s-find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+<symbol id="s-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M10.300 3h3.400l.5 2.600 1.700 1 2.500-.9 1.700 2.900-2 1.700v2.400l2 1.700-1.700 2.900-2.500-.9-1.700 1-.5 2.600h-3.400l-.5-2.600-1.700-1-2.500.9-1.700-2.900 2-1.700v-2.400l-2-1.700 1.700-2.900 2.500.9 1.700-1z"/></symbol>
 <symbol id="s-list" viewBox="0 0 24 24"><path d="M9 6.500h11.500M9 12h11.500M9 17.500h11.500M4 6.500h.5M4 12h.5M4 17.500h.5"/></symbol>
 </defs></svg>
 
@@ -80,6 +81,10 @@
   <button id="quick" class="pill ghost">Быстро отметить популярные</button>
   <div class="scroll tabs" id="ltabs" role="tablist"></div>
   <div id="llist"></div>
+</main>
+
+<main id="settings" class="view" hidden>
+  <h1>Настройки</h1>
   <section id="set"></section>
 </main>
 
@@ -92,12 +97,13 @@
   <a href="#home" data-v="home"><svg><use href="#s-find"/></svg><span>Подбор</span></a>
   <a href="#lists" data-v="lists"><svg><use href="#s-list"/></svg><span>Списки</span></a>
   <button id="mix" aria-label="Перемешать карточки"><svg><use href="#s-mix"/></svg></button>
+  <a href="#settings" data-v="settings"><svg><use href="#s-gear"/></svg><span>Настройки</span></a>
 </nav>
-<script src="i18n.js?v=4a71737a"></script>
-<script src="taste.js?v=4a71737a"></script>
-<script src="store.js?v=4a71737a"></script>
-<script src="tmdb.js?v=4a71737a"></script>
-<script src="rates.js?v=4a71737a"></script>
-<script src="app.js?v=4a71737a"></script>
+<script src="i18n.js?v=16bd9ed3"></script>
+<script src="taste.js?v=16bd9ed3"></script>
+<script src="store.js?v=16bd9ed3"></script>
+<script src="tmdb.js?v=16bd9ed3"></script>
+<script src="rates.js?v=16bd9ed3"></script>
+<script src="app.js?v=16bd9ed3"></script>
 </body>
 </html>
