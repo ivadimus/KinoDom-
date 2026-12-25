@@ -41,6 +41,7 @@
 <symbol id="s-list" viewBox="0 0 24 24"><path d="M9 6.500h11.500M9 12h11.500M9 17.500h11.500M4 6.500h.5M4 12h.5M4 17.500h.5"/></symbol>
 </defs></svg>
 
+<div id="bgp" aria-hidden="true"></div>
 <main id="cards" class="view">
   <div id="stage"></div>
   <div id="cact"></div>
@@ -83,12 +84,13 @@
 </main>
 
 <div id="film" hidden></div>
+<div id="who" hidden></div>
 <div id="day" role="dialog" aria-label="Фильм дня" hidden></div>
 <div id="toast" role="status" hidden></div>
-<nav id="nav">
-  <a href="#cards" data-v="cards"><svg><use href="#s-sim"/></svg>Карточки</a>
-  <a href="#home" data-v="home"><svg><use href="#s-find"/></svg>Подбор</a>
-  <a href="#lists" data-v="lists"><svg><use href="#s-list"/></svg>Списки</a>
+<nav id="nav"><svg id="nvb" aria-hidden="true"><path id="nvp"/></svg><i id="nvc" aria-hidden="true"></i>
+  <a href="#cards" data-v="cards"><svg><use href="#s-sim"/></svg><span>Карточки</span></a>
+  <a href="#home" data-v="home"><svg><use href="#s-find"/></svg><span>Подбор</span></a>
+  <a href="#lists" data-v="lists"><svg><use href="#s-list"/></svg><span>Списки</span></a>
   <button id="mix" aria-label="Перемешать карточки"><svg><use href="#s-mix"/></svg></button>
 </nav>
 <script src="i18n.js"></script>
