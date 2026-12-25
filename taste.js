@@ -63,6 +63,7 @@ function parse(q,all){
     if(pos){ r.hits++; if(v.soft) r.soft.push(...v.k); else { if(v.k) r.k.push(v.k); if(v.g) r.g.push(...v.g); } if(v.sad) r.sad=1; if(v.light) r.light=1; }
     else if(neg){ r.hits++; if(v.k&&!v.soft) r.nk.push(...v.k); if(v.g) r.ng.push(...v.g); if(v.sad) r.sad=-1; } }
   if(LANG!=='ru'){ for(const [re,v] of RULES2) if(re.test(s)){ r.hits++; if(v.soft) r.soft.push(...v.k); else { if(v.k) r.k.push(v.k); if(v.g) r.g.push(...v.g); } if(v.sad) r.sad=1; if(v.light) r.light=1; } if(/short|under 1\.5|קצר/.test(s)){ r.len=95; r.hits++; } if(/\bseries\b|סדרה/.test(s)) r.type='s'; }
+  for(const [re,c] of CWORD){ const h=s.match(re); if(h&&!/(?:не|кроме|без)\s+$/.test(s.slice(0,h.index))){ r.cn=c; r.hits++; break; } }
   for(const a in PEOPLE) if(s.includes(a)){ r.people.push(PEOPLE[a]); r.hits++; }
   if(/сериал/.test(s)&&!/фильм\S* (и|или) сериал/.test(s)) r.type='s'; else if(/(^|\s)фильм/.test(s)&&!/сериал/.test(s)) r.type='f';
   if(/вдвоем|с девушк|вместе с/.test(s)) r.duo=true;
@@ -80,13 +81,20 @@ function parse(q,all){
 }
 const isAvg=f=>f.a!=null;
 const avgOf=f=>typeof RX!=='undefined'?RX.avg(f):f.a;
+// страна: в подборке по-русски, из TMDB кодом
+const CC={US:'США',GB:'Великобритания',RU:'Россия',SU:'СССР',CN:'Китай',HK:'Гонконг',TW:'Тайвань',JP:'Япония',KR:'Южная Корея',FR:'Франция',ES:'Испания',DE:'Германия',IT:'Италия',IN:'Индия',IL:'Израиль',UA:'Украина',CA:'Канада',AU:'Австралия',SE:'Швеция',DK:'Дания',NO:'Норвегия',FI:'Финляндия',PL:'Польша',CZ:'Чехия',TR:'Турция',AR:'Аргентина',MX:'Мексика',BR:'Бразилия',BE:'Бельгия',IE:'Ирландия',NL:'Нидерланды',LV:'Латвия',AE:'ОАЭ',CO:'Колумбия',NZ:'Новая Зеландия',AT:'Австрия',CH:'Швейцария',IR:'Иран',TH:'Таиланд'},CB=Object.fromEntries(Object.entries(CC).map(([a,b])=>[b,a]));
+const codesOf=f=>f.c&&f.c.length?f.c.map(x=>CB[x]||x):typeof TM!=='undefined'?TM.codes(f):[];
+const landName=c=>{ if(LANG==='ru'&&CC[c]) return CC[c]; if(!/^[A-Z]{2}$/.test(c)) return LANG==='ru'?c:''; if(LANG==='en'&&c==='US') return 'USA'; if(c==='SU') return LANG==='he'?'ברית המועצות':'USSR'; try{ const n=new Intl.DisplayNames([LANG],{type:'region'}).of(c); return n===c?'':n; }catch{ return ''; } };
+const lands=f=>codesOf(f).slice(0,2).map(landName).filter(Boolean);
+const CWORD=[[/русск|российск|\brussian|רוסי/,'RU'],[/советск|ссср|\bsoviet|סובייטי/,'SU'],[/американск|голливуд|\bamerican|אמריקאי/,'US'],[/китайск|\bchinese|סיני/,'CN'],[/японск|\bjapanese|יפני/,'JP'],[/корейск|\bkorean|קוריאני/,'KR'],[/французск|\bfrench|צרפתי/,'FR'],[/британск|английск|\bbritish|בריטי/,'GB'],[/немецк|\bgerman|גרמני/,'DE'],[/итальянск|\bitalian|איטלקי/,'IT'],[/индийск|\bindian|הודי/,'IN'],[/израильск|\bisraeli|ישראלי/,'IL'],[/турецк|\bturkish|טורקי/,'TR'],[/датск|\bdanish/,'DK'],[/шведск|\bswedish|שוודי/,'SE'],[/украинск|\bukrainian|אוקראיני/,'UA']];
 function passes(f,flt){
+  if(flt.cn&&!codesOf(f).includes(flt.cn)) return false;
   if(flt.r&&!(avgOf(f)>=flt.r)) return false;
   if(flt.y&&f.y<flt.y&&!(f.t==='s'&&f.ey===null&&false)) return false; if(flt.y2&&f.y>flt.y2) return false;
   if(flt.len&&!(f.m&&f.m<=flt.len)) return false; if(flt.type&&f.t!==flt.type) return false;
   if(flt.g.length&&!flt.g.some(g=>f.g.includes(g))) return false; return true;
 }
-function effective(flt,p){ const e={...flt,g:[...flt.g]}; if(!p) return e; if(p.r!=null) e.r=p.r; if(p.y!=null){ e.y=p.y; e.y2=p.y2||0; } if(p.len!=null) e.len=p.len; if(p.type) e.type=p.type; if(p.duo) e.duo=true; return e; }
+function effective(flt,p){ const e={...flt,g:[...flt.g]}; if(!p) return e; if(p.r!=null) e.r=p.r; if(p.y!=null){ e.y=p.y; e.y2=p.y2||0; } if(p.len!=null) e.len=p.len; if(p.type) e.type=p.type; if(p.duo) e.duo=true; if(p.cn){ e.cn=p.cn; if(p.cn==='SU'&&p.y==null) e.y=0; } return e; }
 function learned(marks,byId){ // понравилось, сохранил, не интересует: сдвигает вкус по темам
   const L={}; let n=0; for(const id in marks){ const m=marks[id],f=byId.get(id); if(!f) continue; const d=m.v==='no'?-.45:m.s?(m.s-3)*.35+(m.liked===true?.2:0):m.liked===true?.5:m.hard===true?.3:m.liked===false?-.4:m.v==='want'?.2:0; if(!d) continue; n++; for(const k of [...f.k,...f.g.map(g=>'g:'+g)]) L[k]=(L[k]||0)+d; }
   for(const k in L) L[k]=Math.max(-2.5,Math.min(2.5,L[k]/Math.sqrt(1+n/12))); return L;
@@ -104,7 +112,7 @@ function match(f,p){ // насколько подходит к словам; 0 �
   if(p.light){ need++; if(f.s[2]<=5&&f.s[0]<=2&&f.s[1]>=5){ got++; s+=2.5; why.push('лёгкий'); } }
   const soft=[...new Set(p.soft)].filter(k=>f.k.includes(k)); if(p.soft.length){ if(soft.length) s+=1.2*soft.length; }
   let hit=0; if(p.words.length) for(const w of p.words) if(f._w.has(w)) hit++; const plot=p.words.length>=3&&hit>=3&&hit/p.words.length>=.45; s+=hit*(plot?2.2:.5); if(plot) why.unshift('похоже на то, что ты описал');
-  if(need&&got<need*.5&&!plot) return {s:0,why}; if(!need&&!plot&&!p.y&&p.r==null&&!p.len&&!p.type&&!p.duo&&!p.soft.length) return {s:hit>=2||hit&&hit/p.words.length>=.5?s+1:0,why:['слова из запроса есть в описании'],full:true}; return {s:s+got/Math.max(1,need)*3+(need||plot?0:1),why:[...new Set(why)],full:got>=need-.01||plot,plot};
+  if(need&&got<need*.5&&!plot) return {s:0,why}; if(!need&&!plot&&!p.y&&p.r==null&&!p.len&&!p.type&&!p.cn&&!p.duo&&!p.soft.length) return {s:hit>=2||hit&&hit/p.words.length>=.5?s+1:0,why:['слова из запроса есть в описании'],full:true}; return {s:s+got/Math.max(1,need)*3+(need||plot?0:1),why:[...new Set(why)],full:got>=need-.01||plot,plot};
 }
 let IDF={}; function prepare(all){ const df={}; for(const f of all){ f._t=[...new Set([f.r,f.e,f.o].map(norm))]; f._w=new Set(norm([f.r,f.e,f.l,f.d,...f.k.map(k=>TAGS[k])].join(' ')).split(' ').filter(w=>w.length>2).map(stem)); f._s=f._t.map(sk); for(const k of f.k) df[k]=(df[k]||0)+1; } for(const k in df) IDF[k]=Math.log(1+all.length/df[k]); }
 function similar(a,b){ const sh=a.k.filter(k=>b.k.includes(k)); let s=sh.reduce((x,k)=>x+(IDF[k]||1),0); const g=a.g.filter(x=>b.g.includes(x)); s+=g.length*1.1+(a.g[0]===b.g[0]?.8:0); if(a.s&&b.s) s-=a.s.reduce((x,v,i)=>x+Math.abs(v-b.s[i]),0)*.12; if(a.p&&b.p&&a.p.some(x=>b.p.includes(x))){ s+=5; } return {s,sh:sh.sort((x,y)=>(IDF[y]||0)-(IDF[x]||0)),g,same:!!(a.p&&b.p&&a.p.some(x=>b.p.includes(x)))}; }
