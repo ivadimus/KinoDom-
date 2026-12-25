@@ -247,3 +247,5 @@ img.nop{object-fit:contain!important;object-position:50% 50%!important;backgroun
 .row.wh1>i>u{background:#f2eeea}.row.lmp>i>u{background:var(--f1)}.row.lmp>b,.srt .chs b.l1{color:var(--t1)}
 .fx{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fx .pill{justify-content:center;padding:0 8px;font-size:14px;gap:6px;white-space:nowrap}
 .plq>.cn{color:#fff}.plq>.cn>span:not(:first-child):before{content:","!important;margin:0 .25em 0 0!important}
+/* приложение с иконки: занимает весь экран до нижнего края (на айфоне 100% бывает короче на полоску) */
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}body[data-view=cards]{inset:0 0 auto;height:100vh}}

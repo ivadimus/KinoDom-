@@ -13,11 +13,11 @@ let S={q:'',sim:null,f:{...DEF},shown:[]};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const keep=()=>ls('kino.ui',{q:S.q,sim:S.sim,f:S.f});
 const okv=c=>/^[a-z0-9-]+$/.test(c)?c:'k-drama1';
-const cov=f=>`covers/${okv(f.cv)}.webp?v=51daf646`;
+const cov=f=>`covers/${okv(f.cv)}.webp?v=3b5fdd5f`;
 // с ключом TMDB вместо рисунков ровный серый фон, пока постер не загрузился
 const NOPIC='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 // Постер не загрузился: пробую ещё раз, потом другие постеры, потом ставлю хлопушку на чёрном
-const CLAP='clapper.webp?v=51daf646',gone=new Map();
+const CLAP='clapper.webp?v=3b5fdd5f',gone=new Map();
 const imgs=f=>$$(`img[data-p="${CSS.escape(f.i)}"]`);
 const clap=im=>{ im.classList.remove('real'); im.classList.add('nop'); im.src=CLAP; };
 const opens=u=>new Promise(ok=>{ const n=new Image(),t=setTimeout(()=>ok(false),9000),end=v=>{ clearTimeout(t); ok(v); }; n.referrerPolicy='no-referrer'; n.onload=()=>end(n.naturalWidth>40); n.onerror=()=>end(false); n.src=u; });
@@ -360,7 +360,7 @@ function onStore(){ if(dayF&&!dayS&&!$('#day').hidden&&blockedCard(dayF.i)){ con
   if(!booted&&Store.mode!=='wait'&&!Store.stale){ booted=true; setTimeout(warm,2500); run(); if(view==='cards') drawDeck(); if(ls('kino.day')!==today()&&!location.hash.startsWith('#f-')&&!got0&&!Object.values(Store.marks).some(m=>m.t&&new Date(m.t).toLocaleDateString('sv')===today())&&(!APP||TM.on||ls('kino.seenset'))) openDay(); }
   else if(view==='cards'&&!anim&&$$('.sc:not(.out)').some(x=>blockedCard(x.dataset.id))) drawDeck(); else if(view==='home'&&five.some(x=>blocked(x.f.i,last.flt.duo))&&!$('.bye')){ five=five.map((x,i)=>blocked(x.f.i,last.flt.duo)?refill(i):x).filter(Boolean); drawFive(); } if(view==='lists') drawLists(); if(view==='settings') drawSet(); }
 async function boot(st){ const u=(st&&st.f?st:ls('kino.ui'))||{}; S.q=typeof u.q==='string'?u.q:''; S.sim=u.sim||null; S.f={...DEF,...(u.f||{})}; if(!Array.isArray(S.f.g)) S.f.g=[]; $('#q').value=S.q; $('#clear').hidden=!S.q; drawFilters(); route();
-  const get=u=>fetch(u+'?v=51daf646').then(r=>{if(!r.ok)throw 0;return r.json()}); try{ [LIB,KNOWN,THEMES]=await Promise.all([get('films.json'),get('known.json'),get('themes.json')]); }catch{ $('#five').innerHTML='<p class="none">Подборка не загрузилась. Обнови страницу.</p>'; return; }
+  const get=u=>fetch(u+'?v=3b5fdd5f').then(r=>{if(!r.ok)throw 0;return r.json()}); try{ [LIB,KNOWN,THEMES]=await Promise.all([get('films.json'),get('known.json'),get('themes.json')]); }catch{ $('#five').innerHTML='<p class="none">Подборка не загрузилась. Обнови страницу.</p>'; return; }
   reindex(); merge(); let got=0; if(APP&&location.hash.startsWith('#in=')){ const t=await unpack(location.hash.slice(4)); history.replaceState(null,'',location.pathname+'#lists'); got=t?take(t):-1; } if(S.sim&&!byId.get(S.sim)) S.sim=null; run(); route(); Store.on(onStore); Store.start(); setTimeout(()=>{ if(!booted){ Store.stale=false; onStore(); booted=true; } },5000); voice(); if(APP) ls('kino.seenset',1); if(got) setTimeout(()=>toast(got>0?`Перенесла отметок: ${got}`:'Не получилось перенести отметки',{},5000),600);
   try{ sample=await(window.claude&&claude.use?claude.use('sample'):null); if(sample){ const l=await sample.limits(); web=!!(l&&l.webSearch); drawMore(); } }catch{} }
 const hot=window.claude&&window.claude.hot; if(hot&&hot.snapshot) hot.snapshot(()=>({q:$('#q').value,sim:S.sim,f:S.f})); if(hot&&hot.ready) hot.ready(boot); else boot(hot&&hot.data);
