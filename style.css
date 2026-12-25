@@ -242,3 +242,7 @@ img.nop{object-fit:contain!important;object-position:50% 50%!important;backgroun
 @media(max-height:690px){.bt h2{font-size:31px}.sheet h1,.ft h1{font-size:40px}}
 #mix{display:grid!important;position:absolute;z-index:4;left:calc(var(--gt) + 23px);top:calc(var(--gt) + 23px)}#undo{left:calc(var(--gt) + 23px + 54px);top:calc(var(--gt) + 23px)}[dir=rtl] #mix{left:auto;right:calc(var(--gt) + 23px)}[dir=rtl] #undo{left:auto;right:calc(var(--gt) + 77px)}[dir=rtl] .hrt{right:auto;left:12px}
 .sheet h1 .et,.ft h1 .et{display:block;margin-top:6px}
+
+#rbox .avg,.rt .avg{align-items:center}.rt .avg b{line-height:.9}.rt .avg small{line-height:1.25;text-wrap:balance}
+.row.wh1>i>u{background:#f2eeea}.row.lmp>i>u{background:var(--f1)}.row.lmp>b,.srt .chs b.l1{color:var(--t1)}
+.fx{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fx .pill{justify-content:center;padding:0 8px;font-size:14px;gap:6px;white-space:nowrap}
