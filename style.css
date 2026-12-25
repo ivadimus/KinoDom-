@@ -218,3 +218,12 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 .gl>img{display:none!important}.gl canvas{position:absolute;inset:-4%;width:108%;height:108%}.gl{will-change:opacity}#bgp .gl{border-radius:0;transition:opacity .3s}#bgp.live .gl{transition:none}body[data-view=home] #bgp .gl{transition:none}#bgp .gl:after{background:#080c1666}
 article.sc{transition:transform .28s cubic-bezier(.2,1.2,.4,1);contain:layout paint style;will-change:transform}article.sc[data-n="1"],article.sc[data-n="2"]{filter:none}article.sc:before{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:0;border-radius:inherit;pointer-events:none;transition:opacity .25s}article.sc[data-n="1"]:before,article.sc[data-n="2"]:before{opacity:.42}article.sc.out{pointer-events:none}.card{will-change:transform;contain:layout style}.round,.cnt,.top span{background:#070707cc}
 #toast b,#toast b *{color:var(--ink)}#toast b .et,#toast b small{color:var(--mut)}#toast:not(:has(.scale)){flex-flow:row nowrap;align-items:center;align-content:center;min-height:42px;padding:0 18px}.sw :focus-visible+i{border-radius:999px}
+
+/* место под постер */
+img[data-p]{background:#262525}.fr,.hero,.tl i,.recs .tl i{background:#262525}
+
+#toast.off{animation:tof .3s cubic-bezier(.5,0,.9,.4) forwards;pointer-events:none}@keyframes tof{to{transform:translateY(calc(100% + var(--nav) + 12px));opacity:.2}}
+@media(prefers-reduced-motion:reduce){#toast.off{animation:none}}
+
+#omf{width:min(100%,290px);padding:3px;border-radius:999px}#omf input{height:34px;min-width:0;padding:0 8px 0 13px;font-size:16px}#omf button{height:34px;padding:0 15px;font-size:14.500px;border-radius:999px;background:var(--f1);color:#1d0c00;font-weight:600}
+.mn{width:170px}.chs small{white-space:nowrap}
