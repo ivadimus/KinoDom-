@@ -122,3 +122,5 @@ form button:not(.ib):not(.chip){flex:none}#kpf button{height:50px;padding:0 20px
 @media(max-width:375px){#ltabs button{padding:0 9px;font-size:12px}}
 #day .top{gap:10px}#day .top span{margin-inline-end:auto}[dir=rtl] .dbk svg{scale:-1 1}
 .et{display:inline;font-size:.56em;font-weight:500;color:var(--mut);letter-spacing:0;line-height:1.2}.gr .et{font-size:.86em}.tt small{overflow:hidden;text-overflow:ellipsis}
+#five.dragging{scroll-snap-type:none;cursor:grabbing}#five.dragging .card{cursor:grabbing}.card{user-select:none;-webkit-user-select:none}
+.nx{position:absolute;z-index:2;top:32%;inset-inline-end:10px;background:#050609a6}.nx svg{rotate:180deg}.nx.pv{inset-inline-end:auto;inset-inline-start:10px}.nx.pv svg{rotate:0deg}[dir=rtl] .nx svg{rotate:0deg}[dir=rtl] .nx.pv svg{rotate:180deg}

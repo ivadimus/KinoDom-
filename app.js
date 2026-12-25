@@ -94,7 +94,7 @@ $('#ideas').onclick=e=>{ const b=e.target.closest('button'); if(b) search(b.text
 
 const acts=(f,big)=>`<button class="b1" data-do="seen">${ic('eye')}Уже смотрел</button><button class="b2${big?' lab':''}" data-do="want" aria-pressed="${(Store.get(f.i)||{}).v==='want'}" aria-label="Хочу посмотреть">${ic('save')}${big?'Хочу':''}</button><button class="b2 lab" data-do="no">${ic('no')}Не хочу</button><button class="b2${big?' lab':''}" data-do="sim" aria-label="Похожие">${ic('sim')}${big?'Похожие':''}</button>`;
 function card(x,i){ const f=x.f; const why=x.why&&x.why.length?`<p class="tagl">${esc(x.why.slice(0,3).join(' · '))}</p>`:'';
-  return `<article class="card" data-id="${esc(f.i)}" data-ix="${i}">${pic(f,'w780',i>1)}<span class="cnt">${i?'':'Мой выбор · '}${i+1} из ${five.length}</span><div class="st"><h2><a href="#f-${esc(f.i)}">${T2(f)}</a></h2>${mline(f)}${why}<p class="ln" dir="auto" data-fd="${esc(f.i)}" data-s>${esc(TM.text(f,1))}</p>${!i&&f.w&&LANG==='ru'?`<p class="wy">${esc(f.w)}</p>`:''}<div class="ac">${acts(f,true)}</div></div></article>`; }
+  return `<article class="card" data-id="${esc(f.i)}" data-ix="${i}">${pic(f,'w780',i>1)}<span class="cnt">${i?'':'Мой выбор · '}${i+1} из ${five.length}</span>${i?`<button class="round nx pv" data-n5="-1" aria-label="Предыдущий фильм">${ic('back')}</button>`:''}${i<five.length-1?`<button class="round nx" data-n5="1" aria-label="Следующий фильм">${ic('back')}</button>`:''}<div class="st"><h2><a href="#f-${esc(f.i)}">${T2(f)}</a></h2>${mline(f)}${why}<p class="ln" dir="auto" data-fd="${esc(f.i)}" data-s>${esc(TM.text(f,1))}</p>${!i&&f.w&&LANG==='ru'?`<p class="wy">${esc(f.w)}</p>`:''}<div class="ac">${acts(f,true)}</div></div></article>`; }
 function drawFive(){ const o=last,p=o.p,E=$('#five');
   const words=p?p.q:''; let h='';
   if(o.target&&!S.sim){ h=`<div class="hit"><p>Похоже на «${esc(o.target.r)}»</p><a class="tx" href="#f-${esc(o.target.i)}">Открыть сам фильм</a></div>`; }
@@ -127,6 +127,15 @@ function suggest(inp,box,pick){ let tk=0,to=null; const show=r=>{ box.hidden=!r.
 document.addEventListener('pointerdown',e=>{ if(!e.target.closest('form')) hideSugg(); });
 suggest($('#q'),$('#sugg'),f=>{ hideSugg(); openFilm(f.i); });
 
+// Пять фильмов: пальцем листает сам браузер, а мышью и стрелками листаем здесь
+const F5=$('#five'); let drag5=null,moved5=false; const step5=()=>{ const c=$$('.card',F5); return c.length>1?Math.abs(c[1].offsetLeft-c[0].offsetLeft):F5.clientWidth; }; const dirx=()=>document.documentElement.dir==='rtl'?-1:1;
+const at5=()=>Math.round(Math.abs(F5.scrollLeft)/step5()); function to5(i){ const n=$$('.card',F5).length; F5.scrollTo({left:Math.max(0,Math.min(n-1,i))*step5()*dirx(),behavior:RM.matches?'auto':'smooth'}); }
+F5.addEventListener('pointerdown',e=>{ if(e.pointerType==='touch'||e.button||e.target.closest('button')) return; drag5={x:e.clientX,l:F5.scrollLeft,i:at5(),t:e.timeStamp}; moved5=false; });
+addEventListener('pointermove',e=>{ if(!drag5) return; const dx=e.clientX-drag5.x; if(!moved5&&Math.abs(dx)<6) return; moved5=true; F5.classList.add('dragging'); F5.scrollLeft=drag5.l-dx; });
+const up5=e=>{ if(!drag5) return; const d=drag5; drag5=null; if(!moved5) return; const dx=(e.clientX-d.x)*dirx(); const far=Math.abs(dx)>60||Math.abs(dx)/Math.max(1,e.timeStamp-d.t)>.4; const n=Math.max(1,Math.round(Math.abs(dx)/step5())); to5(d.i+(far?(dx<0?n:-n):0)); setTimeout(()=>{ F5.classList.remove('dragging'); moved5=false; },RM.matches?0:380); };
+addEventListener('pointerup',up5); addEventListener('pointercancel',up5); F5.addEventListener('dragstart',e=>e.preventDefault());
+F5.addEventListener('click',e=>{ if(moved5){ e.preventDefault(); e.stopImmediatePropagation(); return; } const b=e.target.closest('[data-n5]'); if(b){ e.stopImmediatePropagation(); to5(at5()+Number(b.dataset.n5)); } });
+addEventListener('keydown',e=>{ if(view==='home'&&$('#film').hidden&&$('#day').hidden&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){ e.preventDefault(); to5(at5()+(e.key==='ArrowRight'?1:-1)*dirx()); } });
 $('#five').addEventListener('click',e=>{ const b=e.target.closest('[data-do]'),el=e.target.closest('.card'); if(!el) return; if(!b){ if(!e.target.closest('a')) openFilm(el.dataset.id); return; } const f=byId.get(el.dataset.id),ix=+el.dataset.ix; act(b.dataset.do,f,el,ix); });
 function act(what,f,el,ix){
   if(what==='sim') return toSim(f);
